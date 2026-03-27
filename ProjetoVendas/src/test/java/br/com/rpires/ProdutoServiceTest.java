@@ -28,15 +28,16 @@ public class ProdutoServiceTest {
 		IProdutoDAO dao = new ProdutoDaoMock();
 		produtoService = new ProdutoService(dao);
 	}
-	
-	@Before
-	public void init() {
-		produto = new Produto();
-		produto.setCodigo("A1");
-		produto.setDescricao("Produto 1");
-		produto.setNome("Produto 1");
-		produto.setValor(BigDecimal.TEN);
-	}
+
+    @Before
+    public void init() {
+        produto = new Produto();
+        produto.setCodigo("A1");
+        produto.setDescricao("Produto 1");
+        produto.setNome("Produto 1");
+        produto.setValor(BigDecimal.TEN);
+        produto.setCategoria("ELETRÔNICOS");  // Novo campo
+    }
 	
 	@Test
 	public void pesquisar() throws DAOException {
@@ -54,12 +55,14 @@ public class ProdutoServiceTest {
 	public void excluir() throws DAOException {
 		produtoService.excluir(produto.getCodigo());
 	}
-	
-	@Test
-	public void alterarCliente() throws TipoChaveNaoEncontradaException, DAOException {
-		produto.setNome("Rodrigo Pires");
-		produtoService.alterar(produto);
-		
-		Assert.assertEquals("Rodrigo Pires", produto.getNome());
-	}
+
+    @Test
+    public void alterarCliente() throws TipoChaveNaoEncontradaException, DAOException {
+        produto.setNome("Rodrigo Pires");
+        produto.setCategoria("INFORMÁTICA");  // Alterando categoria
+        produtoService.alterar(produto);
+
+        Assert.assertEquals("Rodrigo Pires", produto.getNome());
+        Assert.assertEquals("INFORMÁTICA", produto.getCategoria());  // Validação
+    }
 }

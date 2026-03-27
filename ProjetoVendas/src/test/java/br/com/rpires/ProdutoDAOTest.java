@@ -44,15 +44,16 @@ public class ProdutoDAOTest {
 		});
 	}
 
-	private Produto criarProduto(String codigo) throws TipoChaveNaoEncontradaException, DAOException {
-		Produto produto = new Produto();
-		produto.setCodigo(codigo);
-		produto.setDescricao("Produto 1");
-		produto.setNome("Produto 1");
-		produto.setValor(BigDecimal.TEN);
-		produtoDao.cadastrar(produto);
-		return produto;
-	}
+    private Produto criarProduto(String codigo) throws TipoChaveNaoEncontradaException, DAOException {
+        Produto produto = new Produto();
+        produto.setCodigo(codigo);
+        produto.setDescricao("Produto 1");
+        produto.setNome("Produto 1");
+        produto.setValor(BigDecimal.TEN);
+        produto.setCategoria("ELETRÔNICOS");  // Novo campo
+        produtoDao.cadastrar(produto);
+        return produto;
+    }
 	
 	private void excluir(String valor) throws DAOException {
 		this.produtoDao.excluir(valor);
@@ -82,20 +83,22 @@ public class ProdutoDAOTest {
 		Produto produtoBD = this.produtoDao.consultar(produto.getCodigo());
 		assertNull(produtoBD);
 	}
-	
-	@Test
-	public void alterarCliente() throws TipoChaveNaoEncontradaException, DAOException, MaisDeUmRegistroException, TableException {
-		Produto produto = criarProduto("A4");
-		produto.setNome("Rodrigo Pires");
-		produtoDao.alterar(produto);
-		Produto produtoBD = this.produtoDao.consultar(produto.getCodigo());
-		assertNotNull(produtoBD);
-		Assert.assertEquals("Rodrigo Pires", produtoBD.getNome());
-		
-		excluir(produto.getCodigo());
-		Produto produtoBD1 = this.produtoDao.consultar(produto.getCodigo());
-		assertNull(produtoBD1);
-	}
+
+    @Test
+    public void alterarCliente() throws TipoChaveNaoEncontradaException, DAOException, MaisDeUmRegistroException, TableException {
+        Produto produto = criarProduto("A4");
+        produto.setNome("Rodrigo Pires");
+        produto.setCategoria("INFORMÁTICA");  // Alterando categoria
+        produtoDao.alterar(produto);
+        Produto produtoBD = this.produtoDao.consultar(produto.getCodigo());
+        assertNotNull(produtoBD);
+        Assert.assertEquals("Rodrigo Pires", produtoBD.getNome());
+        Assert.assertEquals("INFORMÁTICA", produtoBD.getCategoria());  // Validação
+
+        excluir(produto.getCodigo());
+        Produto produtoBD1 = this.produtoDao.consultar(produto.getCodigo());
+        assertNull(produtoBD1);
+    }
 	
 	@Test
 	public void buscarTodos() throws DAOException, TipoChaveNaoEncontradaException {

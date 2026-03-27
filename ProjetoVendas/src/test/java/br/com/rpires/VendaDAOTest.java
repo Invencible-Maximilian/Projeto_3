@@ -283,15 +283,16 @@ public class VendaDAOTest {
 		
 	}
 
-	private Produto cadastrarProduto(String codigo, BigDecimal valor) throws TipoChaveNaoEncontradaException, MaisDeUmRegistroException, TableException, DAOException {
-		Produto produto = new Produto();
-		produto.setCodigo(codigo);
-		produto.setDescricao("Produto 1");
-		produto.setNome("Produto 1");
-		produto.setValor(valor);
-		produtoDao.cadastrar(produto);
-		return produto;
-	}
+    private Produto cadastrarProduto(String codigo, BigDecimal valor) throws TipoChaveNaoEncontradaException, MaisDeUmRegistroException, TableException, DAOException {
+        Produto produto = new Produto();
+        produto.setCodigo(codigo);
+        produto.setDescricao("Produto 1");
+        produto.setNome("Produto 1");
+        produto.setValor(valor);
+        produto.setCategoria("ELETRÔNICOS");  // Novo campo
+        produtoDao.cadastrar(produto);
+        return produto;
+    }
 
     private Cliente cadastrarCliente() throws TipoChaveNaoEncontradaException, DAOException {
         Cliente cliente = new Cliente();
